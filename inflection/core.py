@@ -165,10 +165,7 @@ def camelize(string: str, uppercase_first_letter: bool = True) -> str:
         strings to UpperCamelCase. If set to `False` :func:`camelize` produces
         lowerCamelCase. Defaults to `True`.
     """
-    if uppercase_first_letter:
-        return re.sub(r"(?:^|_)(.)", lambda m: m.group(1).upper(), string)
-    else:
-        return string[0].lower() + camelize(string)[1:]
+    pass
 
 
 def dasherize(word: str) -> str:
@@ -180,7 +177,7 @@ def dasherize(word: str) -> str:
         'puni-puni'
 
     """
-    return word.replace('_', '-')
+    pass
 
 
 def humanize(word: str) -> str:
@@ -197,11 +194,7 @@ def humanize(word: str) -> str:
         'Author'
 
     """
-    word = re.sub(r"_id$", "", word)
-    word = word.replace('_', ' ')
-    word = re.sub(r"(?i)([a-z\d]*)", lambda m: m.group(1).lower(), word)
-    word = re.sub(r"^\w", lambda m: m.group(0).upper(), word)
-    return word
+    pass
 
 
 def ordinal(number: int) -> str:
@@ -225,15 +218,7 @@ def ordinal(number: int) -> str:
         'st'
 
     """
-    number = abs(int(number))
-    if number % 100 in (11, 12, 13):
-        return "th"
-    else:
-        return {
-            1: "st",
-            2: "nd",
-            3: "rd",
-        }.get(number % 10, "th")
+    pass
 
 
 def ordinalize(number: int) -> str:
@@ -257,7 +242,7 @@ def ordinalize(number: int) -> str:
         '-1021st'
 
     """
-    return "{}{}".format(number, ordinal(number))
+    pass
 
 
 def parameterize(string: str, separator: str = '-') -> str:
@@ -271,17 +256,7 @@ def parameterize(string: str, separator: str = '-') -> str:
         'donald-e-knuth'
 
     """
-    string = transliterate(string)
-    # Turn unwanted chars into the separator
-    string = re.sub(r"(?i)[^a-z0-9\-_]+", separator, string)
-    if separator:
-        re_sep = re.escape(separator)
-        # No more than one of the separator in a row.
-        string = re.sub(r'%s{2,}' % re_sep, separator, string)
-        # Remove leading/trailing separator.
-        string = re.sub(r"(?i)^{sep}|{sep}$".format(sep=re_sep), '', string)
-
-    return string.lower()
+    pass
 
 
 def pluralize(word: str) -> str:
@@ -300,13 +275,7 @@ def pluralize(word: str) -> str:
         'CamelOctopi'
 
     """
-    if not word or word.lower() in UNCOUNTABLES:
-        return word
-    else:
-        for rule, replacement in PLURALS:
-            if re.search(rule, word):
-                return re.sub(rule, replacement, word)
-        return word
+    pass
 
 
 def singularize(word: str) -> str:
@@ -327,14 +296,7 @@ def singularize(word: str) -> str:
         'CamelOctopus'
 
     """
-    for inflection in UNCOUNTABLES:
-        if re.search(r'(?i)\b(%s)\Z' % inflection, word):
-            return word
-
-    for rule, replacement in SINGULARS:
-        if re.search(rule, word):
-            return re.sub(rule, replacement, word)
-    return word
+    pass
 
 
 def tableize(word: str) -> str:
@@ -351,7 +313,7 @@ def tableize(word: str) -> str:
         >>> tableize('fancyCategory')
         'fancy_categories'
     """
-    return pluralize(underscore(word))
+    pass
 
 
 def titleize(word: str) -> str:
@@ -372,11 +334,7 @@ def titleize(word: str) -> str:
       'Raiders Of The Lost Ark'
 
     """
-    return re.sub(
-        r"\b('?\w)",
-        lambda match: match.group(1).capitalize(),
-        humanize(underscore(word)).title()
-    )
+    pass
 
 
 def transliterate(string: str) -> str:
@@ -393,8 +351,7 @@ def transliterate(string: str) -> str:
         'rskbing'
 
     """
-    normalized = unicodedata.normalize('NFKD', string)
-    return normalized.encode('ascii', 'ignore').decode('ascii')
+    pass
 
 
 def underscore(word: str) -> str:
@@ -413,10 +370,7 @@ def underscore(word: str) -> str:
         'IoError'
 
     """
-    word = re.sub(r"([A-Z]+)([A-Z][a-z])", r'\1_\2', word)
-    word = re.sub(r"([a-z\d])([A-Z])", r'\1_\2', word)
-    word = word.replace("-", "_")
-    return word.lower()
+    pass
 
 
 _irregular('person', 'people')
